@@ -117,7 +117,7 @@ MathOs-Sky/
 │   ├── TestForm.h              # Consola visual interna
 │   ├── TestForm.cpp
 │   └── TestForm.resx
-├── docs/
+├── docs/                      # Sitio publicado + documentación de arquitectura
 ├── MathOs-Sky_Web/             # Aplicación web del equipo
 │   ├── index.html
 │   ├── css/
@@ -126,7 +126,7 @@ MathOs-Sky/
 │   ├── tests/                  # Pruebas y fixtures del motor web
 │   ├── package.json
 │   └── README.md
-├── .github/workflows/pages.yml # Validación y despliegue web
+├── .github/workflows/pages.yml # Validación de la copia publicada
 └── README.md
 ```
 
@@ -153,7 +153,7 @@ node scripts/preparar-publicacion.js
 node scripts/verificar-publicacion.js
 ```
 
-El workflow publica solo el sitio estático generado, no pruebas, documentación interna ni archivos de escritorio. Ver [guía web](MathOs-Sky_Web/README.md).
+GitHub Pages usa **Deploy from a branch**, rama `main`, carpeta `/docs`. El código fuente web permanece en `MathOs-Sky_Web/`; la copia estática en `docs/` se valida contra los archivos generados en CI. La documentación de arquitectura existente se conserva en `docs/architecture/`. Para actualizar la copia publicada, después de generar y verificar `publicacion/`, ejecuta `cp -R publicacion/. ../docs/` desde `MathOs-Sky_Web/` y revisa los cambios antes de confirmar. Ver [guía web](MathOs-Sky_Web/README.md).
 
 
 ### Versión C++ (Windows)
