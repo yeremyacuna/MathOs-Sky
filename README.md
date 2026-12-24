@@ -12,7 +12,7 @@
 
 **Matemática Computacional** • Universidad Peruana de Ciencias Aplicadas (UPC) • Ciclo 4
 
-[Releases](https://github.com/yeremyacuna/MathOs-Sky/releases) • [Documentación](#descripción) • [Instalación](#instalación)
+[Demo web](https://yeremyacuna.github.io/MathOs-Sky/) • [Releases](https://github.com/yeremyacuna/MathOs-Sky/releases) • [Documentación](#descripción) • [Instalación](#instalación)
 
 </div>
 
@@ -136,7 +136,7 @@ MathOs-Sky/
 
 ### Versión web
 
-La versión original del equipo se puede abrir en [MathOs-Sky Web](https://samuelr2107.github.io/MathOs-Sky/). La publicación de este repositorio quedará disponible en [GitHub Pages](https://yeremyacuna.github.io/MathOs-Sky/) después de que se configure Pages con GitHub Actions y se verifique el primer despliegue correcto.
+La versión original del equipo se puede abrir en [MathOs-Sky Web](https://samuelr2107.github.io/MathOs-Sky/). La versión web de este repositorio está publicada en [GitHub Pages](https://yeremyacuna.github.io/MathOs-Sky/). El primer despliegue se verificó el 24 de diciembre de 2026 con 135 pruebas Node aprobadas y una ejecución real del recorrido óptimo de cinco destinos.
 
 Para desarrollo local, usa Node.js 22 o posterior:
 
