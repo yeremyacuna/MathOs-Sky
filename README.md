@@ -23,12 +23,12 @@
 
 - [Overview](#overview)
 - [Features](#features)
+- [Mathematical Foundations](#mathematical-foundations)
 - [Preview](#preview)
 - [Technologies](#technologies)
 - [Development Team](#development-team)
 - [Repository Structure](#repository-structure)
 - [Installation](#installation)
-- [Tests and Verification](#tests-and-verification)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -46,6 +46,18 @@ The repository contains two independent implementations: the original JavaScript
 - Canonical exhaustive TSP, progress and cancellation; minimum missing-edge diagnosis, interactive repair, paged candidates and running minimum.
 - Native graphical route playback with the approved web plane outline, leg-oriented heading, missing-edge stop, per-edge itinerary and explicit playback controls. The desktop layout adapts to normal and maximized windows and presents editable weights without reducing mathematical precision.
 - Haversine distance (Earth radius 6371 km); academic estimated time and cost, not commercial routes or prices.
+
+## Mathematical Foundations
+
+MathOs-Sky represents destinations as vertices of an undirected weighted graph. A connection stores three independent weights: distance, estimated time, and estimated cost. The TSP solver enumerates canonical Hamiltonian cycles from a fixed origin, discards routes with missing connections, and selects the minimum total for the chosen metric.
+
+| Metric | Model |
+|:---|:---|
+| Distance | Haversine distance between department capitals |
+| Time | Academic estimate based on the distance model |
+| Cost | Academic estimated route cost |
+
+The graph and matrix views explain connectivity, while the route playback illustrates the selected cycle and its return to the origin. The results are educational estimates, not commercial flight information.
 
 ## Preview
 
@@ -151,34 +163,6 @@ msbuild MathOs-Sky_Desktop\MathOs-Sky.vcxproj /t:Rebuild /p:Configuration=Releas
 ```
 
 Run the resulting executable after a successful build. Create a scenario, choose the origin/metric, edit pairs (or select matrix cells), calculate, explore candidates and use the route playback controls. `--test-form` launches the original internal test console instead of the main application.
-
-## Tests and Verification
-
-The web tests can be run with Node.js from the repository root:
-
-```bash
-cd MathOs-Sky_Web
-node --test tests/*.test.js
-```
-
-For native verification, build the desktop application and launch its executable with `--test-form`. Select **Ejecutar todas** to execute the original C++ tests.
-
-### Final desktop validation
-
-The accepted desktop R5 source was independently tested on Windows using Visual Studio 2026 (v145), on December 27, 2026.
-
-| Check | Result |
-|---|---|
-| Debug x64 and Release x64 rebuild | 0 errors, 0 warnings |
-| Native TestForm | 112/112 passed |
-| Web Node.js tests | 135/135 passed |
-| Independent native parity | 16 fixtures; 181,620 candidate routes compared |
-| Automatic scenario, 5 destinations | 12 canonical candidates, 1 valid; optimum 3140.48138421 km |
-| Complete graph, 10 destinations | 181,440 valid routes; optimum 3435.90522806 km |
-| Manual scenario with missing edges | No valid cycle; 5 recommended connections; invalid playback blocked |
-| Desktop visual checks | Header complete in normal and maximized windows, editor resets correctly, plane follows the route |
-
-The desktop application was tested in normal and maximized windows on the validation PC; this does not claim verification on every Windows device or DPI setting. Detailed development packages and independent logs are retained separately from the repository.
 
 ## Contributing
 
