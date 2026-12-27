@@ -42,13 +42,16 @@ namespace MathOsSky
     }
 
     // Analiza todas las rutas canonicas y conserva la primera con el menor numero de conexiones faltantes
-    ResultadoDiagnosticoHamiltoniano DiagnosticoHamiltoniano::analyze(const Grafo& grafo, int origen)
+    ResultadoDiagnosticoHamiltoniano DiagnosticoHamiltoniano::analyze(const Grafo& grafo, int origen, const std::function<void(std::size_t, std::size_t)>& progress)
     {
         ResultadoDiagnosticoHamiltoniano resultado;
         std::vector<std::vector<int>> rutasCanonicas = generarRutasCanonicas(grafo.getCantidadNodos(), origen);
 
+        std::size_t evaluated = 0;
         for (const std::vector<int>& ruta : rutasCanonicas)
         {
+            if (progress && evaluated % 256 == 0) progress(evaluated, rutasCanonicas.size());
+            ++evaluated;
             std::vector<ConexionFaltante> conexionesFaltantes = findConexionesFaltantes(grafo, ruta);
 
             // La primera ruta sin conexiones faltantes es el primer ciclo hamiltoniano canonico
@@ -69,6 +72,7 @@ namespace MathOsSky
             }
         }
 
+        if (progress) progress(rutasCanonicas.size(), rutasCanonicas.size());
         return resultado;
     }
 }

@@ -45,6 +45,14 @@
     <ClCompile Include="Forms\MainForm.cpp">
       <Filter>Forms</Filter>
     </ClCompile>
+    <ClCompile Include="Forms\GraphView.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.Layout.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.PlannerLayout.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.ResultsLayout.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.Scenario.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.Connections.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.Calculation.cpp"><Filter>Forms</Filter></ClCompile>
+    <ClCompile Include="Forms\MainForm.Playback.cpp"><Filter>Forms</Filter></ClCompile>
     <ClCompile Include="Models\Grafo.cpp">
       <Filter>Models</Filter>
     </ClCompile>
@@ -65,6 +73,11 @@
     <ClInclude Include="Algorithms\SolucionadorTSP.h">
       <Filter>Algorithms</Filter>
     </ClInclude>
+    <ClInclude Include="Forms\GraphView.h"><Filter>Forms</Filter></ClInclude>
+    <ClInclude Include="Forms\GraphGeometry.h"><Filter>Forms</Filter></ClInclude>
+    <ClInclude Include="Resources\RoutePlane.h"><Filter>Resources</Filter></ClInclude>
+    <ClInclude Include="Services\Scenario.h"><Filter>Services</Filter></ClInclude>
+    <ClInclude Include="Services\RunState.h"><Filter>Services</Filter></ClInclude>
     <ClInclude Include="Forms\MainForm.h">
       <Filter>Forms</Filter>
     </ClInclude>
@@ -121,7 +134,6 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\AGENTS.md" />
     <None Include="..\docs\architecture\diagrams\01-components.svg">
       <Filter>Documentation\Architecture</Filter>
     </None>

@@ -1,65 +1,150 @@
 #pragma once
-
+#include "GraphView.h"
+#include "../Services/Scenario.h"
+#include "../Services/RunState.h"
+#include <limits>
+#include <exception>
+using namespace System;
+using namespace System::ComponentModel;
+using namespace System::Drawing;
+using namespace System::Globalization;
+using namespace System::Windows::Forms;
 namespace MathOsSky {
-
-	using namespace System;
-	using namespace System::ComponentModel;
-	using namespace System::Collections;
-	using namespace System::Windows::Forms;
-	using namespace System::Data;
-	using namespace System::Drawing;
-
-	/// <summary>
-	/// Summary for MainForm
-	/// </summary>
-	public ref class MainForm : public System::Windows::Forms::Form
-	{
-	public:
-		MainForm(void)
-		{
-			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
-		}
-
-	protected:
-		/// <summary>
-		/// Clean up any resources being used.
-		/// </summary>
-		~MainForm()
-		{
-			if (components)
-			{
-				delete components;
-			}
-		}
-
-	private:
-		/// <summary>
-		/// Required designer variable.
-		/// </summary>
-		System::ComponentModel::Container ^components;
-
-#pragma region Windows Form Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
-		void InitializeComponent(void)
-		{
-			this->SuspendLayout();
-			// 
-			// MainForm
-			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
-			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1519, 652);
-			this->Name = L"MainForm";
-			this->Text = L"MainForm";
-			this->ResumeLayout(false);
-
-		}
-#pragma endregion
-	};
+public ref class MainForm : Form {
+    Grafo* scenarioGraph;
+    std::vector<int>* departmentIds;
+    RunState* calculationState;
+    ResultadoDiagnosticoHamiltoniano* repairPlan;
+    unsigned revision;
+    bool changing, closing, playing, repairStale;
+    int candidatePage, segment;
+    double fraction, accumulated;
+    array<int>^ playback;
+    BackgroundWorker^ worker;
+    System::Windows::Forms::Timer^ playbackTimer;
+    System::Windows::Forms::Timer^ progressTimer;
+    TabControl^ tabs;
+    TabPage ^plannerTab,^matrixTab,^resultsTab;
+    FlowLayoutPanel ^scenarioSettings, ^autoSettings, ^manualSettings, ^playbackActions;
+    TableLayoutPanel ^connectionEditor, ^plannerLayout, ^plannerRight, ^resultsLayout, ^resultUpper;
+    Panel ^plannerScroll, ^resultsScroll;
+    bool fitting, plannerStacked, resultsStacked;
+    TextBox ^catalogSearch, ^manualSummary;
+    array<bool>^ manualSelection;
+    System::Collections::Generic::List<int>^ catalogIds;
+    Label ^manualCount, ^graphInfo, ^explanation;
+    int currentMode, editedA, editedB;
+    bool draftDirty, loadingWeights, filteringCatalog, editingRepair;
+    array<Label^>^ suggested;
+    Button ^personalizeButton, ^validateButton, ^discardButton;
+    ProgressBar ^playbackProgress, ^repairProgress;
+    Button^ repairCalculate;
+    TableLayoutPanel ^playbackLayout, ^graphCard;
+    CheckedListBox^ catalog;
+    ComboBox ^mode,^origin,^metric,^pairA,^pairB,^matrixKind,^speed;
+    NumericUpDown ^quantity,^seed,^probability,^pageNumber;
+    CheckBox^ guarantee;
+    Button ^createScenarioButton,^saveConnectionButton,^deleteConnectionButton,^estimateButton,^calculateButton,^cancelCalculationButton,^previousPageButton,^nextPageButton,^playButton,^pauseButton,^resetPlaybackButton,^nextLegButton,^optimalRouteButton;
+    array<TextBox^>^ weightInputs;
+    Label ^status,^pairInfo,^summary,^pageInfo,^playInfo,^repairInfo;
+    ProgressBar^ progress;
+    DataGridView ^matrixGrid,^candidateGrid,^connectionGrid,^repairGrid,^itineraryGrid;
+    TabControl^ detailTabs;
+    TabPage ^itineraryTab,^repairTab;
+    TextBox^ routeInfo;
+    GraphView ^plannerGraph,^resultGraph;
+    System::Diagnostics::Stopwatch^ playbackClock;
+    Color navy,blue,bg;
+public:
+    MainForm();
+protected:
+    ~MainForm();
+private:
+    Label^ makeLabel(String^ text);
+    Button^ makeButton(String^ text,EventHandler^ handler);
+    ComboBox^ makeCombo(array<String^>^ items);
+    NumericUpDown^ makeNumber(int low,int high,int value);
+    FlowLayoutPanel^ makeFlow(bool vertical);
+    DataGridView^ makeGrid();
+    TableLayoutPanel^ makeTable(int columns, int rows);
+    Label^ makeHeading(String^ text);
+    void stylePrimary(Button^ control);
+    void addColumn(DataGridView^ target, String^ key, String^ text, int minimum, float share);
+    void buildInterface();
+    void buildPlanner();
+    void buildEditor();
+    void buildMatrices();
+    void buildResults();
+    void buildResultDetails();
+    void buildPlaybackControls();
+    void buildCandidateTable();
+    void buildModel(TabPage^ tab);
+    int scaled(int logical);
+    void fitLayouts(Object^, EventArgs^);
+    void updateModeControls();
+    void refreshCatalog();
+    void updateManualCount();
+    void onPreferencesChanged(Object^, EventArgs^);
+    void updateExplanation();
+    void onSearch(Object^, EventArgs^);
+    void onManualCheck(Object^, ItemCheckEventArgs^);
+    void onClearManual(Object^, EventArgs^);
+    void onPersonalize(Object^, EventArgs^);
+    void inspectNode(int node);
+    void inspectResultPair(int a, int b);
+    void onWeightChanged(Object^, EventArgs^);
+    void onValidate(Object^, EventArgs^);
+    void onDiscard(Object^, EventArgs^);
+    bool confirmDiscard();
+    bool readWeights(double* values, bool& unusual);
+    void updatePairEditor();
+    void updatePlaybackControls();
+    void onTabChanged(Object^, EventArgs^);
+    String^ routeTotals(const std::vector<int>& route);
+    void invalidateResult(bool keepRepair);
+    void refreshScenario();
+    void refreshMatrix(Object^,EventArgs^);
+    void refreshRepair();
+    void setBusy(bool busy);
+    String^ departmentName(int node);
+    String^ routeText(const std::vector<int>& route);
+    array<int>^ routeArray(const std::vector<int>& route);
+    String^ formatWeight(double value);
+    String^ metricUnit();
+    Metrica currentMetric();
+    bool scenarioAvailable();
+    void onMode(Object^,EventArgs^);
+    void onCreateScenario(Object^,EventArgs^);
+    void onRevision(Object^,EventArgs^);
+    void selectPair(int a,int b);
+    void onPairChanged(Object^,EventArgs^);
+    void onPairRow(Object^,DataGridViewCellEventArgs^);
+    void onMissingRow(Object^,DataGridViewCellEventArgs^);
+    void onMatrixCell(Object^,DataGridViewCellEventArgs^);
+    void onUseModelWeights(Object^,EventArgs^);
+    void onSaveConnection(Object^,EventArgs^);
+    void onDeleteConnection(Object^,EventArgs^);
+    void onCalculate(Object^,EventArgs^);
+    void onCancel(Object^,EventArgs^);
+    void executeCalculation(Object^,DoWorkEventArgs^);
+    void calculationCompleted(Object^,RunWorkerCompletedEventArgs^);
+    void onCalculationProgress(Object^,EventArgs^);
+    void showPage();
+    void onPage(Object^,EventArgs^);
+    void onPrev(Object^,EventArgs^);
+    void onNext(Object^,EventArgs^);
+    void onCandidate(Object^,DataGridViewCellEventArgs^);
+    void onGridKey(Object^,KeyEventArgs^);
+    void onOptimal(Object^,EventArgs^);
+    void loadPlayback(const std::vector<int>& route, int candidateIndex);
+    void onPlay(Object^,EventArgs^);
+    void onPause(Object^,EventArgs^);
+    void onReset(Object^,EventArgs^);
+    void onAdvance(Object^,EventArgs^);
+    void onTick(Object^,EventArgs^);
+    void onSpeed(Object^,EventArgs^);
+    void playbackAdvance(double amount);
+    void showFrame();
+    void onClose(Object^,FormClosingEventArgs^);
+};
 }

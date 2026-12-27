@@ -4,6 +4,7 @@
 #include "../Models/TiposDiagnostico.h"
 
 #include <vector>
+#include <functional>
 
 namespace MathOsSky
 {
@@ -15,6 +16,6 @@ namespace MathOsSky
 
     public:
         // Devuelve el diagnostico hamiltoniano desde un origen fijo
-        static ResultadoDiagnosticoHamiltoniano analyze(const Grafo& grafo, int origen);
+        static ResultadoDiagnosticoHamiltoniano analyze(const Grafo& grafo, int origen, const std::function<void(std::size_t, std::size_t)>& progress = {});
     };
 }

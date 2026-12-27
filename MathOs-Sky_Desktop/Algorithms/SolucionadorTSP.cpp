@@ -66,6 +66,14 @@ namespace MathOsSky
         evaluacion.valida = true;
         evaluacion.valorTotal = 0.0;
 
+        // Preflight missing edges before summing a candidate. Trace retains prefix semantics.
+        if (!pasos) {
+            for (std::size_t i = 1; i < ruta.size(); ++i)
+                if (!grafo.hasConexion(ruta[i-1], ruta[i])) {
+                    evaluacion.valida = false;
+                    return evaluacion;
+                }
+        }
         // Recorre cada par de nodos consecutivos incluida la conexion de regreso al origen
         for (std::size_t indice = 1; indice < ruta.size(); ++indice)
         {
@@ -107,7 +115,7 @@ namespace MathOsSky
     }
 
     // Resuelve internamente el TSP al evaluar todas las rutas canonicas
-    ResultadoTSP SolucionadorTSP::solve(const Grafo& grafo, int origen, Metrica metrica)
+    ResultadoTSP SolucionadorTSP::solve(const Grafo& grafo, int origen, Metrica metrica, const std::function<void(std::size_t, std::size_t)>& progress)
     {
         validateMetrica(metrica);
         ResultadoTSP resultado;
@@ -120,8 +128,10 @@ namespace MathOsSky
         // Reserva memoria para conservar todas las rutas evaluadas
         resultado.rutas.reserve(resultado.cantidadCandidatos);
 
+        if (progress) progress(0, resultado.cantidadCandidatos);
         for (const std::vector<int>& ruta : rutasCanonicas)
         {
+            if (progress && resultado.rutas.size() % 256 == 0) progress(resultado.rutas.size(), resultado.cantidadCandidatos);
             RutaEvaluada evaluacion = evaluateRuta(grafo, ruta, metrica, nullptr);
 
             // Cuenta y compara solamente los ciclos cuyas conexiones existen
@@ -140,6 +150,7 @@ namespace MathOsSky
             resultado.rutas.push_back(evaluacion);
         }
 
+        if (progress) progress(resultado.cantidadCandidatos, resultado.cantidadCandidatos);
         return resultado;
     }
 

@@ -80,7 +80,8 @@
     </Manifest>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalDependencies />
@@ -92,7 +93,8 @@
     </Manifest>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalDependencies />
@@ -104,7 +106,8 @@
     </Manifest>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_DEBUG;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalDependencies />
@@ -116,7 +119,8 @@
     </Manifest>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NDEBUG;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalDependencies />
@@ -135,6 +139,14 @@
     <ClCompile Include="Algorithms\RutasCanonicas.cpp" />
     <ClCompile Include="Algorithms\SolucionadorTSP.cpp" />
     <ClCompile Include="Forms\MainForm.cpp" />
+    <ClCompile Include="Forms\GraphView.cpp" />
+    <ClCompile Include="Forms\MainForm.Layout.cpp" />
+    <ClCompile Include="Forms\MainForm.PlannerLayout.cpp" />
+    <ClCompile Include="Forms\MainForm.ResultsLayout.cpp" />
+    <ClCompile Include="Forms\MainForm.Scenario.cpp" />
+    <ClCompile Include="Forms\MainForm.Connections.cpp" />
+    <ClCompile Include="Forms\MainForm.Calculation.cpp" />
+    <ClCompile Include="Forms\MainForm.Playback.cpp" />
     <ClCompile Include="Models\Grafo.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
@@ -149,6 +161,11 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Models\Grafo.h" />
+    <ClInclude Include="Forms\GraphView.h" />
+    <ClInclude Include="Forms\GraphGeometry.h" />
+    <ClInclude Include="Resources\RoutePlane.h" />
+    <ClInclude Include="Services\Scenario.h" />
+    <ClInclude Include="Services\RunState.h" />
     <ClInclude Include="Models\TiposGrafo.h" />
     <ClInclude Include="Models\TiposDiagnostico.h" />
     <ClInclude Include="Models\TiposPasosTSP.h" />
@@ -165,7 +182,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.gitignore" />
-    <None Include="..\AGENTS.md" />
     <None Include="..\docs\architecture\MathOs-Sky-Architecture.md" />
     <None Include="..\docs\architecture\MathOs-Sky-Architecture.pdf" />
     <None Include="..\docs\architecture\diagrams\01-components.svg" />
